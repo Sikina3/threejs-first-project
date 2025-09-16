@@ -1,0 +1,101 @@
+/* style.css */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #fff;
+}
+
+/* Top Navbar */
+#top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background-color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    color: #fff;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+#top-navbar .logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#top-navbar .nav-items button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    background: #444;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+#top-navbar .nav-items button:hover {
+    background: #666;
+}
+
+/* Zone scène 3D */
+#scene-container {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+}
+
+
+/* Right Sidebar */
+#right-sidebar {
+    position: fixed;
+    top: 50px; /* juste sous le top navbar */
+    right: 0;
+    width: 200px;
+    bottom: 0;
+    background-color: #2a2a2a;
+    padding: 10px;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+    overflow-y: auto;
+    z-index: 900;
+}
+
+#right-sidebar h3 {
+    margin-top: 0;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#right-sidebar button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    background-color: #444;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+#right-sidebar button:hover {
+    background-color: #666;
+}
+
+/* Ajuster la zone 3D pour ne pas être cachée par le sidebar */
+#scene-container {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 200px; /* laisser la place pour le sidebar droit */
+    bottom: 0;
+    background-color: #333;
+}
