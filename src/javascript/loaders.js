@@ -13,9 +13,11 @@ import {
 
 let car, car2, doorHamburger, doorMat1, doorMat2;
 
+// Fonction principale pour charger le modèle de la ville
 function loadCityModel(url, onLoaded) {
   const loader = new GLTFLoader();
 
+  // Fonction utilitaire pour lister la hiérarchie des objets (debug)
   function listObjects(object, depth = 0) {
     console.log("  ".repeat(depth) + object.name);
     object.children.forEach((child) => listObjects(child, depth + 1));
@@ -24,23 +26,24 @@ function loadCityModel(url, onLoaded) {
   loader.load(
     url,
     (gltf) => {
-      console.log("Modèle chargé:", gltf);
+      console.log("Modèle chargé avec succès:", gltf);
       const model = gltf.scene;
       scene.add(model);
-      listObjects(model);
-      console.log(listObjects);
+      
+      // Décommentez pour voir la structure du modèle dans la console
+      // listObjects(model);
 
-      // références utiles
+      // Récupération des références vers les objets interactifs
       doorHamburger = model.getObjectByName("Porte_Hamburger");
       doorMat1 = model.getObjectByName("porte_droite_maternelle");
       doorMat2 = model.getObjectByName("porte_gauche_maternelle");
       car = model.getObjectByName("Car002");
       car2 = model.getObjectByName("Car003");
 
-      // appeler les fonctions spécialisées
+      // Configuration des colliders pour les différents éléments
       setupBuildingColliders(model);
       setupRestaurantColliders(model, doorHamburger);
-      // passer doorLeft puis doorRight (ici doorMat2 = gauche, doorMat1 = droite)
+      // Configuration des portes de la crèche (gauche et droite)
       setupCrecheColliders(model, doorMat2, doorMat1);
       setupFenceColliders(model);
       setup_car_colliders(model);
